@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard - SGFMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .status-submitted {
+            color: white;
+            background-color: #3498db;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .status-review {
+            color: white;
+            background-color: #f39c12;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .status-resolved {
+            color: white;
+            background-color: #27ae60;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .status-rejected {
+            color: white;
+            background-color: #e74c3c;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            background-color: #2980b9;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #1c5980;
+        }
+
+        .logout {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Welcome {{ current_user.name }}</h2>
+    <h3>Class Assigned: {{ current_user.division }}</h3>
+
+    <h3>Grievances From Your Class</h3>
+
+    <table>
+        <tr>
+            <th>Ticket ID</th>
+            <th>Student Name</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        {% for g in grievances %}
+        <tr>
+            <td>{{ g.ticket_id }}</td>
+            <td>{{ g.student.name }}</td>
+            <td>{{ g.category }}</td>
+
+            <td>
+                {% if g.status == "Submitted" %}
+                    <span class="status-submitted">Submitted</span>
+                {% elif g.status == "Under Review" %}
+                    <span class="status-review">Under Review</span>
+                {% elif g.status == "Resolved" %}
+                    <span class="status-resolved">Resolved</span>
+                {% elif g.status == "Rejected" %}
+                    <span class="status-rejected">Rejected</span>
+                {% else %}
+                    {{ g.status }}
+                {% endif %}
+            </td>
+
+            <td>{{ g.description }}</td>
+
+            <td>
+                <a class="btn" href="/teacher/respond/{{ g.id }}">
+                    Respond
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a class="logout btn" href="/logout">Logout</a>
+
+    <form method="POST" action="/delete-account">
+        <button type="submit" class="btn danger"
+            onclick="return confirm('Are you sure you want to deactivate your account?');">
+            Delete Account
+        </button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Grievances</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>My Grievances</h2>
+
+    {% for g in grievances %}
+    <div class="card">
+
+        <h3>Ticket: {{ g.ticket_id }}</h3>
+
+        <p><strong>Category:</strong> {{ g.category }}</p>
+        <p><strong>Concern To:</strong> {{ g.concern_to }}</p>
+        <p><strong>Status:</strong> {{ g.status }}</p>
+        <p><strong>Description:</strong> {{ g.description }}</p>
+        <p><strong>Submitted On:</strong> {{ g.created_at }}</p>
+
+        <hr>
+
+        <h4>Responses:</h4>
+
+        {% if g.responses %}
+            {% for r in g.responses %}
+                <div class="card">
+                    <p><strong>Action:</strong> {{ r.action_taken }}</p>
+                    <p><strong>Message:</strong> {{ r.message }}</p>
+                    <p><strong>Date:</strong> {{ r.timestamp }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No response yet.</p>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <a href="/student/dashboard" class="btn secondary">Back</a>
+
+</div>
+
+</body>
+</html>

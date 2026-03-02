@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Respond - SGFMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Respond to Grievance</h2>
+
+    <div class="card">
+        <p><strong>Ticket:</strong> {{ grievance.ticket_id }}</p>
+        <p><strong>Description:</strong> {{ grievance.description }}</p>
+    </div>
+
+    <form method="POST">
+
+        <div class="button-group">
+            <button name="action" value="Resolved" class="btn success">Approve</button>
+            <button name="action" value="Rejected" class="btn danger">Reject</button>
+            <button name="action" value="Under Review" class="btn warning">Under Review</button>
+        </div>
+
+        <br>
+
+        <label>Optional Message / Suggestion:</label><br>
+        <textarea name="message" rows="4" placeholder="Write suggestion or explanation..."></textarea>
+
+    </form>
+
+    <a href="/teacher/dashboard" class="btn secondary">Back</a>
+
+</div>
+
+</body>
+</html>

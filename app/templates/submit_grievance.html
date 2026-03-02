@@ -1,0 +1,28 @@
+<h2>Submit Grievance</h2>
+
+<form method="POST">
+
+    <label>Category:</label><br>
+    <select name="category" required>
+        <option value="Academic">Academic</option>
+        <option value="Infrastructure">Infrastructure</option>
+        <option value="Administration">Administration</option>
+        <option value="Innovation">Innovation</option>
+        <option value="Faculty Related">Faculty Related</option>
+        <option value="Placement Related">Placement Related</option>
+    </select><br><br>
+
+    <label>Concern To:</label><br>
+    <select name="concern_to" required>
+        <option value="Class Teacher">Class Teacher</option>
+        <option value="HOD">HOD</option>
+        <option value="Dean">Dean</option>
+    </select><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" rows="5" cols="40" required></textarea><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<a href="/student/dashboard">Back</a>

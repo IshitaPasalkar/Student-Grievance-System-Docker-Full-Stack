@@ -1,0 +1,9 @@
+flask
+flask_sqlalchemy
+flask_login
+flask_bcrypt
+flask_mail
+pymysql
+python-dotenv
+cryptography
+gunicorn

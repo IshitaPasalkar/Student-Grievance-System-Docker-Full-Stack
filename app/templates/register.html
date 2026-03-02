@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - SGFMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        function toggleSpecialization() {
+            let school = document.getElementById("school").value;
+            let year = document.getElementById("year").value;
+            let specField = document.getElementById("specialization");
+
+            if (school === "SOC" && (year === "SY" || year === "TY" || year === "LY")) {
+                specField.disabled = false;
+            } else {
+                specField.value = "N/A";
+                specField.disabled = true;
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="form-card">
+
+        <h2 style="text-align:center;">Register</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Full Name</label>
+            <input name="name" required>
+
+            <label>College Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label>Role</label>
+            <select name="role" required>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+
+            <label>School</label>
+            <select name="school" id="school" onchange="toggleSpecialization()" required>
+                <option value="">Select</option>
+                <option value="SOC">SOC</option>
+                <option value="SOES">SOES</option>
+                <option value="IT">IT</option>
+            </select>
+
+            <label>Year</label>
+            <select name="year" id="year" onchange="toggleSpecialization()" required>
+                <option value="">Select</option>
+                <option value="FY">FY</option>
+                <option value="SY">SY</option>
+                <option value="TY">TY</option>
+                <option value="LY">LY</option>
+            </select>
+
+            <label>Division (Example: TY CORE 4)</label>
+            <input name="division" required>
+
+            <label>Specialization</label>
+            <select name="specialization" id="specialization" disabled>
+                <option value="CORE">CORE</option>
+                <option value="AIA">AIA</option>
+                <option value="CC">CC</option>
+                <option value="BDCE">BDCE</option>
+                <option value="BCT">BCT</option>
+                <option value="AIEC">AIEC</option>
+                <option value="CSF">CSF</option>
+            </select>
+
+            <button type="submit" class="btn primary" style="width:100%;">
+                Register
+            </button>
+
+        </form>
+
+        <br>
+        <p style="text-align:center;">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
