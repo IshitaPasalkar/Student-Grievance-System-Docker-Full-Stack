@@ -1,3 +1,4 @@
+gunicorn
 flask
 flask_sqlalchemy
 flask_login
@@ -6,4 +7,3 @@ flask_mail
 pymysql
 python-dotenv
 cryptography
-gunicorn
