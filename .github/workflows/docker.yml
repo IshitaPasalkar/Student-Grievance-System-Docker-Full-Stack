@@ -25,7 +25,11 @@ jobs:
           sudo dpkg -i trivy_0.48.3_Linux-64bit.deb
 
       - name: Scan Image with Trivy
-        run: trivy image sgfms-web
+  	uses: aquasecurity/trivy-action@master
+  	with:
+    		image-ref: sgfms-web
+    		format: table
+    		exit-code: 0
 
       - name: CI/CD Success
         run: echo "Pipeline completed successfully"
