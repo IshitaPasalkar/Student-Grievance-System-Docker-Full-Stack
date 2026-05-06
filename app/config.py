@@ -1,17 +1,12 @@
 import os
 
 class Config:
-    SECRET_KEY = 'supersecretkey'
+    DB_HOST = os.getenv("DB_HOST", "localhost")
+    DB_USER = os.getenv("MYSQL_USER", "root")
+    DB_PASSWORD = os.getenv("MYSQL_PASSWORD", "root123")
+    DB_NAME = os.getenv("MYSQL_DATABASE", "sgfms")
 
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-    "DATABASE_URL",
-    "mysql+pymysql://root:root@db/sgfms"
-)
-
+    SQLALCHEMY_DATABASE_URI = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:3307/{DB_NAME}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    MAIL_SERVER = 'smtp.gmail.com'
-    MAIL_PORT = 587
-    MAIL_USE_TLS = True
-    MAIL_USERNAME = 'your_email@gmail.com'
-    MAIL_PASSWORD = 'your_app_password'
+    SECRET_KEY = os.getenv("SECRET_KEY", "secretkey")

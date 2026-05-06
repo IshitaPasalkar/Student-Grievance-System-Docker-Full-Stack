@@ -4,33 +4,43 @@
     <title>Respond - SGFMS</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-<div class="container">
+<div class="form-container">
 
-    <h2>Respond to Grievance</h2>
+    <div class="form-card">
 
-    <div class="card">
-        <p><strong>Ticket:</strong> {{ grievance.ticket_id }}</p>
-        <p><strong>Description:</strong> {{ grievance.description }}</p>
-    </div>
+        <h2 style="text-align:center;">Respond to Grievance</h2>
 
-    <form method="POST">
-
-        <div class="button-group">
-            <button name="action" value="Resolved" class="btn success">Approve</button>
-            <button name="action" value="Rejected" class="btn danger">Reject</button>
-            <button name="action" value="Under Review" class="btn warning">Under Review</button>
+        <!-- Grievance Info -->
+        <div class="card">
+            <p><strong>Ticket:</strong> {{ grievance.ticket_id }}</p>
+            <p><strong>Description:</strong> {{ grievance.description }}</p>
         </div>
+
+        <form method="POST">
+
+            <label style="margin-top:10px;">Update Status</label>
+
+            <div class="button-group" style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+                <button name="action" value="Resolved" class="btn success">Approve</button>
+                <button name="action" value="Rejected" class="btn danger">Reject</button>
+                <button name="action" value="Under Review" class="btn warning">Under Review</button>
+            </div>
+
+            <br>
+
+            <label>Optional Message / Suggestion</label>
+            <textarea name="message" rows="4" placeholder="Provide feedback or explanation..."></textarea>
+
+        </form>
 
         <br>
 
-        <label>Optional Message / Suggestion:</label><br>
-        <textarea name="message" rows="4" placeholder="Write suggestion or explanation..."></textarea>
+        <a href="/teacher/dashboard" class="btn secondary" style="width:100%; text-align:center;">Back</a>
 
-    </form>
-
-    <a href="/teacher/dashboard" class="btn secondary">Back</a>
+    </div>
 
 </div>
 

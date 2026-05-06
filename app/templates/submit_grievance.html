@@ -1,28 +1,51 @@
-<h2>Submit Grievance</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Grievance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 
-<form method="POST">
+<body>
 
-    <label>Category:</label><br>
-    <select name="category" required>
-        <option value="Academic">Academic</option>
-        <option value="Infrastructure">Infrastructure</option>
-        <option value="Administration">Administration</option>
-        <option value="Innovation">Innovation</option>
-        <option value="Faculty Related">Faculty Related</option>
-        <option value="Placement Related">Placement Related</option>
-    </select><br><br>
+<div class="form-container">
 
-    <label>Concern To:</label><br>
-    <select name="concern_to" required>
-        <option value="Class Teacher">Class Teacher</option>
-        <option value="HOD">HOD</option>
-        <option value="Dean">Dean</option>
-    </select><br><br>
+    <div class="form-card">
 
-    <label>Description:</label><br>
-    <textarea name="description" rows="5" cols="40" required></textarea><br><br>
+        <h2 style="text-align:center; margin-bottom:20px;">Submit Grievance</h2>
 
-    <button type="submit">Submit</button>
-</form>
+        <form method="POST">
 
-<a href="/student/dashboard">Back</a>
+            <label>Category</label>
+            <select name="category" required>
+                <option value="Academic">Academic</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Administration">Administration</option>
+                <option value="Innovation">Innovation</option>
+                <option value="Faculty Related">Faculty Related</option>
+                <option value="Placement Related">Placement Related</option>
+            </select>
+
+            <label>Concern To</label>
+            <select name="concern_to" required>
+                <option value="Class Teacher">Class Teacher</option>
+                <option value="HOD">HOD</option>
+                <option value="Dean">Dean</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" rows="5" placeholder="Describe your issue clearly..." required></textarea>
+
+            <button type="submit" class="btn primary" style="width:100%;">Submit Grievance</button>
+
+        </form>
+
+        <br>
+
+        <a href="/student/dashboard" class="btn secondary" style="width:100%; text-align:center;">Back</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,92 +1,134 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Teacher Dashboard - SGFMS</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            padding: 20px;
-        }
+<title>Teacher Dashboard</title>
 
-        h2 {
-            color: #333;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: white;
-        }
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-        th, td {
-            padding: 10px;
-            border: 1px solid #ddd;
-            text-align: center;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    color: white;
+    display: flex;
+}
 
-        th {
-            background-color: #2c3e50;
-            color: white;
-        }
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
 
-        .status-submitted {
-            color: white;
-            background-color: #3498db;
-            padding: 5px 10px;
-            border-radius: 5px;
-        }
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #38bdf8;
+}
 
-        .status-review {
-            color: white;
-            background-color: #f39c12;
-            padding: 5px 10px;
-            border-radius: 5px;
-        }
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    text-decoration: none;
+    color: white;
+    border-radius: 8px;
+    transition: 0.3s;
+}
 
-        .status-resolved {
-            color: white;
-            background-color: #27ae60;
-            padding: 5px 10px;
-            border-radius: 5px;
-        }
+.sidebar a:hover {
+    background: #3b82f6;
+    transform: translateX(5px);
+}
 
-        .status-rejected {
-            color: white;
-            background-color: #e74c3c;
-            padding: 5px 10px;
-            border-radius: 5px;
-        }
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
 
-        .btn {
-            padding: 5px 10px;
-            background-color: #2980b9;
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-        }
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 10px;
+    overflow: hidden;
+}
 
-        .btn:hover {
-            background-color: #1c5980;
-        }
+th, td {
+    padding: 12px;
+    text-align: center;
+}
 
-        .logout {
-            margin-top: 20px;
-            display: inline-block;
-        }
-    </style>
+th {
+    background: #1e293b;
+}
+
+/* Status */
+.status {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.submitted { background: #3b82f6; }
+.review { background: #f59e0b; }
+.resolved { background: #22c55e; }
+.rejected { background: #ef4444; }
+
+/* Button */
+.btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #2563eb;
+}
+
+.danger {
+    background: #ef4444;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: white;
+    margin-top: 15px;
+}
+
+.danger:hover {
+    background: #dc2626;
+}
+</style>
 </head>
+
 <body>
 
-    <h2>Welcome {{ current_user.name }}</h2>
-    <h3>Class Assigned: {{ current_user.division }}</h3>
+<div class="sidebar">
+    <h2>SGFMS</h2>
+    <a href="/teacher/dashboard">Dashboard</a>
+    <a href="/logout">Logout</a>
+</div>
 
-    <h3>Grievances From Your Class</h3>
+<div class="main">
+
+    <h2>Welcome {{ current_user.name }}</h2>
+    <h3>Division: {{ current_user.division }}</h3>
 
     <table>
         <tr>
-            <th>Ticket ID</th>
-            <th>Student Name</th>
+            <th>ID</th>
+            <th>Student</th>
             <th>Category</th>
             <th>Status</th>
             <th>Description</th>
@@ -101,38 +143,30 @@
 
             <td>
                 {% if g.status == "Submitted" %}
-                    <span class="status-submitted">Submitted</span>
+                    <span class="status submitted">Submitted</span>
                 {% elif g.status == "Under Review" %}
-                    <span class="status-review">Under Review</span>
+                    <span class="status review">Under Review</span>
                 {% elif g.status == "Resolved" %}
-                    <span class="status-resolved">Resolved</span>
+                    <span class="status resolved">Resolved</span>
                 {% elif g.status == "Rejected" %}
-                    <span class="status-rejected">Rejected</span>
-                {% else %}
-                    {{ g.status }}
+                    <span class="status rejected">Rejected</span>
                 {% endif %}
             </td>
 
             <td>{{ g.description }}</td>
 
             <td>
-                <a class="btn" href="/teacher/respond/{{ g.id }}">
-                    Respond
-                </a>
+                <a class="btn" href="/teacher/respond/{{ g.id }}">Respond</a>
             </td>
         </tr>
         {% endfor %}
-
     </table>
 
-    <a class="logout btn" href="/logout">Logout</a>
-
     <form method="POST" action="/delete-account">
-        <button type="submit" class="btn danger"
-            onclick="return confirm('Are you sure you want to deactivate your account?');">
-            Delete Account
-        </button>
+        <button class="danger">Delete Account</button>
     </form>
+
+</div>
 
 </body>
 </html>

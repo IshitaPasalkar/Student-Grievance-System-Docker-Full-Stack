@@ -18,7 +18,7 @@ def register():
 
         email = request.form['email']
 
-        if not email.endswith("@mitadt.edu.in"):
+        if not email.endswith("@mituniversity.edu.in"):
             flash("Only official MIT email allowed.")
             return redirect(url_for("register"))
 

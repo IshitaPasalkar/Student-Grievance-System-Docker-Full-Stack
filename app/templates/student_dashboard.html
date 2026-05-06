@@ -1,29 +1,131 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<title>Student Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    color: white;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    text-decoration: none;
+    color: white;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #3b82f6;
+    transform: translateX(5px);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 40px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(59,130,246,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.primary { background: #3b82f6; }
+.primary:hover { background: #2563eb; }
+
+.secondary { background: #6366f1; }
+.secondary:hover { background: #4f46e5; }
+
+.danger { background: #ef4444; }
+.danger:hover { background: #dc2626; }
+
+/* Glow */
+.glow {
+    text-shadow: 0 0 10px #38bdf8;
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="sidebar">
+    <h2 class="glow">SGFMS</h2>
+    <a href="/student/submit">Post Grievance</a>
+    <a href="/student/my-grievances">Track Grievances</a>
+    <a href="/logout">Logout</a>
+</div>
 
-    <h2>Welcome {{ current_user.name }}</h2>
+<div class="main">
+
+    <div class="header">
+        <h1>Welcome, {{ current_user.name }}</h1>
+    </div>
 
     <div class="card">
+        <h3 class="glow">Quick Actions</h3>
+
         <a href="/student/submit" class="btn primary">Post Grievance</a>
-        <a href="/student/my-grievances" class="btn secondary">Track My Grievances</a>
-        <a href="/logout" class="btn danger">Logout</a>
+        <a href="/student/my-grievances" class="btn secondary">View Status</a>
+
+        <form method="POST" action="/delete-account">
+            <button type="submit" class="btn danger"
+                onclick="return confirm('Are you sure?');">
+                Delete Account
+            </button>
+        </form>
     </div>
 
 </div>
-
-<form method="POST" action="/delete-account">
-    <button type="submit" class="btn danger"
-        onclick="return confirm('Are you sure you want to deactivate your account?');">
-        Delete Account
-    </button>
-</form>
 
 </body>
 </html>

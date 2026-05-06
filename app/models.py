@@ -27,6 +27,7 @@ class Grievance(db.Model):
     status = db.Column(db.String(50), default="Submitted")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+
     student = db.relationship('User', backref='grievances')
     responses = db.relationship('Response', backref='grievance', lazy=True)
 
